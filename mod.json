@@ -1,0 +1,81 @@
+{
+	"geode": "4.6.0",
+	"gd": {
+		"win": "2.2074",
+		"mac": "2.2074",
+		"android": "2.2074",
+		"ios": "2.2074"
+	},
+	"version": "v1.1.0",
+	"id": "yourname.gdreplay",
+	"name": "GDReplay",
+	"developer": "YourName",
+	"description": "Render your gameplay to a clean MP4 with no UI and no mod menus, ready for YouTube, TikTok or Discord.",
+	"tags": ["utility", "enhancement"],
+	"settings": {
+		"fps": {
+			"type": "int",
+			"name": "Render FPS",
+			"description": "Frames per second of the final video. The game is stepped at exactly this rate while rendering.",
+			"default": 60,
+			"min": 10,
+			"max": 240
+		},
+		"width": {
+			"type": "int",
+			"name": "Output Width",
+			"description": "0 = use the game window size.",
+			"default": 0,
+			"min": 0,
+			"max": 7680
+		},
+		"height": {
+			"type": "int",
+			"name": "Output Height",
+			"description": "0 = use the game window size.",
+			"default": 0,
+			"min": 0,
+			"max": 4320
+		},
+		"include-audio": {
+			"type": "bool",
+			"name": "Include Level Song",
+			"description": "Add the level's song to the video after rendering. Not available on Android yet.",
+			"default": true
+		},
+		"hide-ui": {
+			"type": "bool",
+			"name": "Hide UI",
+			"description": "Hide pause button, progress bar, percentage, end screen and any overlay nodes other mods add to the scene while rendering.",
+			"default": true
+		},
+		"end-delay": {
+			"type": "float",
+			"name": "End Delay (seconds)",
+			"description": "How long to keep recording after the level is completed.",
+			"default": 2.0,
+			"min": 0.0,
+			"max": 10.0
+		},
+		"output-dir": {
+			"type": "string",
+			"name": "Output Folder",
+			"description": "Leave empty to use the mod's save folder / renders.",
+			"default": ""
+		},
+		"ffmpeg-path": {
+			"type": "string",
+			"name": "FFmpeg Path",
+			"description": "Path to ffmpeg, or just 'ffmpeg' if it is on your PATH. (On macOS, Homebrew locations are searched automatically.)",
+			"default": "ffmpeg",
+			"platforms": ["windows", "macos"]
+		},
+		"video-args": {
+			"type": "string",
+			"name": "FFmpeg Video Args",
+			"description": "Encoder arguments. NVIDIA example: -c:v h264_nvenc -preset p5 -cq 19 -pix_fmt yuv420p. Mac example: -c:v h264_videotoolbox -b:v 20M -pix_fmt yuv420p",
+			"default": "-c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p",
+			"platforms": ["windows", "macos"]
+		}
+	}
+}
