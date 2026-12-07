@@ -55,8 +55,11 @@ bool Renderer::start(GJGameLevel* level, fs::path const& song, float songOffset)
     oh = std::max(16, oh & ~15);
 #endif
 
+    // Mod::getSaveDir() returns an asp::fs::Path in Geode 6, so go through UTF-8.
     auto custom = mod->getSettingValue<std::string>("output-dir");
-    fs::path outDir = custom.empty() ? (mod->getSaveDir() / "renders") : fs::path(custom);
+    fs::path outDir = custom.empty()
+        ? (pathFromUtf8(mod->getSaveDir().string()) / "renders")
+        : pathFromUtf8(custom);
     std::error_code ec;
     fs::create_directories(outDir, ec);
 
@@ -183,7 +186,7 @@ void Renderer::stop(bool save) {
         auto res = enc->finish(keep);
         if (wanted) {
             if (res.ok) {
-                toast("GDReplay: saved " + geode::utils::string::pathToString(res.file.filename()), NotificationIcon::Success);
+                toast("GDReplay: saved " + pathToUtf8(res.file.filename()), NotificationIcon::Success);
             } else if (!res.message.empty()) {
                 toast("GDReplay: " + res.message, NotificationIcon::Error);
             }

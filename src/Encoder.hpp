@@ -5,6 +5,15 @@
 #include <memory>
 #include <string>
 
+// UTF-8 <-> std::filesystem::path helpers that do not depend on Geode or the system locale.
+inline std::string pathToUtf8(std::filesystem::path const& p) {
+    auto u = p.u8string();
+    return std::string(u.begin(), u.end());
+}
+inline std::filesystem::path pathFromUtf8(std::string const& s) {
+    return std::filesystem::path(std::u8string(s.begin(), s.end()));
+}
+
 struct EncoderConfig {
     int srcW = 0, srcH = 0;   // size of the captured frames
     int outW = 0, outH = 0;   // size of the video file
