@@ -1,12 +1,12 @@
 {
-	"geode": "4.6.0",
+	"geode": "6.1.0",
 	"gd": {
-		"win": "2.2074",
-		"mac": "2.2074",
-		"android": "2.2074",
-		"ios": "2.2074"
+		"win": "2.2091",
+		"mac": "2.2091",
+		"android": "2.2091",
+		"ios": "2.2091"
 	},
-	"version": "v1.1.0",
+	"version": "v1.2.0",
 	"id": "yourname.gdreplay",
 	"name": "GDReplay",
 	"developer": "YourName",

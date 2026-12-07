@@ -1,5 +1,7 @@
 # GDReplay
 
+Targets **Geometry Dash 2.2091** and **Geode 6.1.0** (set in `mod.json`; the build action reads the Geode version from there).
+
 Render your Geometry Dash run to a clean MP4 (no UI, no mod menus) you can post to YouTube, TikTok or Discord.
 
 ## How to use
@@ -49,5 +51,5 @@ Before publishing, change `id` and `developer` in `mod.json`.
 - Sound effects are never captured, only the level song. Start positions are not handled.
 - Desktop output size other than the window size is scaled by FFmpeg, mobile by a simple nearest-neighbour scaler.
   For best quality leave width/height at 0.
-- This code has not been compiled or run on any platform yet. Expect small binding fixes on the first build.
+- Checked against the 2.2091 bindings and Geode 6.1.0 headers, but not yet compiled or run on every platform. If a job fails, send the lines containing `error:`.
 - Desktop failures are logged to `renders/ffmpeg.log`.
