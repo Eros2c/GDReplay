@@ -168,7 +168,7 @@ namespace {
     }
 #endif
 
-    std::string q(fs::path const& p) { return quote(geode::utils::string::pathToString(p)); }
+    std::string q(fs::path const& p) { return quote(pathToUtf8(p)); }
 
     class FfmpegEncoder : public Encoder {
         EncoderConfig m_cfg;
